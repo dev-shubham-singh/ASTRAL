@@ -290,11 +290,13 @@
     "Finer, faster vibration"
    ],
    "journalPrompt": "Which layer of your subtle body felt most alive today?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 14.99,
    "words": 382,
    "headphones": false,
-   "file": "audio/en/02-your-subtle-body.mp3"
+   "file": "audio/en/02-your-subtle-body.mp3",
+   "seconds": 888.8,
+   "sizeMB": 1.91
   },
   {
    "id": "03",
@@ -341,11 +343,13 @@
     "Open receptivity in silence"
    ],
    "journalPrompt": "Which sensations came during the open silence at the end?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 34.99,
    "words": 692,
    "headphones": false,
-   "file": "audio/en/04-mind-body-synchronization-ritual.mp3"
+   "file": "audio/en/04-mind-body-synchronization-ritual.mp3",
+   "seconds": 2095.4,
+   "sizeMB": 4.07
   },
   {
    "id": "05",
@@ -533,11 +537,13 @@
     "I am safe. I am protected. I am grounded."
    ],
    "journalPrompt": "Describe your safe place. What did you see, hear and smell there?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 11.79,
    "words": 251,
    "headphones": false,
-   "file": "audio/en/12-creating-a-safe-space-within.mp3"
+   "file": "audio/en/12-creating-a-safe-space-within.mp3",
+   "seconds": 694.9,
+   "sizeMB": 1.36
   },
   {
    "id": "13",
@@ -555,11 +561,13 @@
     "I release fear. I welcome courage."
    ],
    "journalPrompt": "What did the fear feel like as it left with the breath?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 9.99,
    "words": 174,
    "headphones": false,
-   "file": "audio/en/13-releasing-fear-through-breath.mp3"
+   "file": "audio/en/13-releasing-fear-through-breath.mp3",
+   "seconds": 595.3,
+   "sizeMB": 1.08
   },
   {
    "id": "14",
@@ -580,11 +588,13 @@
     "I am ready to explore."
    ],
    "journalPrompt": "Which affirmation felt most true for you?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 9.98,
    "words": 181,
    "headphones": false,
-   "file": "audio/en/14-affirmation-and-visualization-for-confidence.mp3"
+   "file": "audio/en/14-affirmation-and-visualization-for-confidence.mp3",
+   "seconds": 596.6,
+   "sizeMB": 1.11
   },
   {
    "id": "15",
@@ -605,11 +615,13 @@
     "I am safe. I am in control. I am free to explore."
    ],
    "journalPrompt": "If your fear were a guide, what might it be pointing to?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 4.59,
    "words": 121,
    "headphones": false,
-   "file": "audio/en/15-fear-dissolving-bubble-and-roots.mp3"
+   "file": "audio/en/15-fear-dissolving-bubble-and-roots.mp3",
+   "seconds": 267.5,
+   "sizeMB": 0.57
   },
   {
    "id": "16",
@@ -629,11 +641,13 @@
     "Personal symbols nearby"
    ],
    "journalPrompt": "What did you change in your space tonight?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 5.82,
    "words": 135,
    "headphones": false,
-   "file": "audio/en/16-preparing-your-sanctuary.mp3"
+   "file": "audio/en/16-preparing-your-sanctuary.mp3",
+   "seconds": 348.8,
+   "sizeMB": 0.73
   },
   {
    "id": "17",
@@ -652,11 +666,13 @@
     "A light, rested body"
    ],
    "journalPrompt": "What drained your energy today, and what restored it?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 11.73,
    "words": 226,
    "headphones": false,
-   "file": "audio/en/17-daily-energy-hygiene.mp3"
+   "file": "audio/en/17-daily-energy-hygiene.mp3",
+   "seconds": 699.6,
+   "sizeMB": 1.33
   },
   {
    "id": "18",
@@ -675,11 +691,13 @@
     "Then five silent cycles"
    ],
    "journalPrompt": "How did your body feel after the belly breaths?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 6.0,
    "words": 126,
    "headphones": false,
-   "file": "audio/en/18-diaphragmatic-breathing.mp3"
+   "file": "audio/en/18-diaphragmatic-breathing.mp3",
+   "seconds": 361.0,
+   "sizeMB": 0.72
   },
   {
    "id": "19",
@@ -698,11 +716,13 @@
     "Never strain"
    ],
    "journalPrompt": "Did your heartbeat or thoughts change during the rounds?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 6.01,
    "words": 115,
    "headphones": false,
-   "file": "audio/en/19-4-7-8-breathing.mp3"
+   "file": "audio/en/19-4-7-8-breathing.mp3",
+   "seconds": 360.1,
+   "sizeMB": 0.69
   },
   {
    "id": "20",
@@ -722,11 +742,13 @@
     "Five to ten cycles, then eight silent cycles"
    ],
    "journalPrompt": "Did one side feel different from the other?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 7.98,
    "words": 185,
    "headphones": false,
-   "file": "audio/en/20-alternate-nostril-breathing.mp3"
+   "file": "audio/en/20-alternate-nostril-breathing.mp3",
+   "seconds": 478.7,
+   "sizeMB": 1.02
   },
   {
    "id": "21",
@@ -745,11 +767,13 @@
     "Ten silent breaths"
    ],
    "journalPrompt": "What colour or quality did the light have?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 6.83,
    "words": 126,
    "headphones": false,
-   "file": "audio/en/21-visualized-breathing.mp3"
+   "file": "audio/en/21-visualized-breathing.mp3",
+   "seconds": 405.4,
+   "sizeMB": 0.75
   },
   {
    "id": "22",
@@ -770,11 +794,13 @@
     "For experienced users only"
    ],
    "journalPrompt": "How did your energy feel afterwards?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 5.14,
    "words": 191,
    "headphones": false,
-   "file": "audio/en/22-breath-of-fire.mp3"
+   "file": "audio/en/22-breath-of-fire.mp3",
+   "seconds": 329.3,
+   "sizeMB": 0.95
   },
   {
    "id": "23",
@@ -796,11 +822,13 @@
     "Then a calm handover"
    ],
    "journalPrompt": "Which part of the routine settled you most?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 15.82,
    "words": 227,
    "headphones": false,
-   "file": "audio/en/23-full-pre-projection-breath-routine.mp3"
+   "file": "audio/en/23-full-pre-projection-breath-routine.mp3",
+   "seconds": 951.1,
+   "sizeMB": 1.6
   },
   {
    "id": "24",
@@ -818,11 +846,13 @@
     "Label drifting as thinking and return without frustration"
    ],
    "journalPrompt": "How often did you drift, and how did it feel to come back?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 9.99,
    "words": 114,
    "headphones": false,
-   "file": "audio/en/24-counting-breath.mp3"
+   "file": "audio/en/24-counting-breath.mp3",
+   "seconds": 598.4,
+   "sizeMB": 0.92
   },
   {
    "id": "25",
@@ -841,11 +871,13 @@
     "A soft chime marks each switch"
    ],
    "journalPrompt": "How long did the flame's image stay with you?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 10.18,
    "words": 173,
    "headphones": false,
-   "file": "audio/en/25-candle-gazing.mp3"
+   "file": "audio/en/25-candle-gazing.mp3",
+   "seconds": 598.9,
+   "sizeMB": 1.06
   },
   {
    "id": "26",
@@ -864,11 +896,13 @@
     "An anchor for the edge of sleep"
    ],
    "journalPrompt": "Which part of your body was hardest to feel?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 18.02,
    "words": 249,
    "headphones": false,
-   "file": "audio/en/26-body-scan.mp3"
+   "file": "audio/en/26-body-scan.mp3",
+   "seconds": 1070.7,
+   "sizeMB": 1.74
   },
   {
    "id": "27",
@@ -886,11 +920,13 @@
     "Notice subtle energy shifts"
    ],
    "journalPrompt": "What kept returning to your awareness?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 11.98,
    "words": 146,
    "headphones": false,
-   "file": "audio/en/27-open-monitoring.mp3"
+   "file": "audio/en/27-open-monitoring.mp3",
+   "seconds": 717.1,
+   "sizeMB": 1.12
   },
   {
    "id": "28",
@@ -908,11 +944,13 @@
     "So real astral scenes feel familiar and safe"
    ],
    "journalPrompt": "Which scene felt most familiar?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 11.99,
    "words": 207,
    "headphones": false,
-   "file": "audio/en/28-familiar-astral-scenes.mp3"
+   "file": "audio/en/28-familiar-astral-scenes.mp3",
+   "seconds": 716.4,
+   "sizeMB": 1.29
   },
   {
    "id": "29",
@@ -2366,9 +2404,9 @@
  ],
  "totals": {
   "sessions": 79,
-  "ready": 2,
+  "ready": 21,
   "scripts": 79,
-  "recordedMinutes": 71.4,
-  "audioMB": 10.2
+  "recordedMinutes": 284.3,
+  "audioMB": 34.2
  }
 }
