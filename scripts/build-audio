@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Build the meditation audio from the JSON scripts. Runs on a computer or in GitHub Actions, never in the browser.
+
+For each segment, every phrase of "say" is spoken by the TTS voice, and exactly "pause" seconds of
+zero-sample silence follow. Ellipses and sentence ends inside a segment become short real silences.
+Then a soft room reverb, gentle EQ, loudness normalisation to -19 LUFS (peaks below -1.5 dBTP),
+a 1 s fade in and a 3 s fade out. Export: mono MP3, 24 kHz, LAME -V6.
+
+  python3 scripts/build-audio                 # build everything that is new or changed
+  python3 scripts/build-audio --only M1,34    # just these ids
+  python3 scripts/build-audio --shard 2/4     # a quarter of the scripts (used by the workflow)
+  python3 scripts/build-audio --force         # rebuild even if unchanged
+  python3 scripts/build-audio --preset warm   # try another voice preset from scripts/voice.json
+  python3 scripts/build-audio --joined        # also join each core session's Standard version into one file
+  python3 scripts/build-audio --check         # only report what would be built
+
+Needs: Python 3.10+, ffmpeg, and `pip install kokoro-onnx soundfile scipy`.
+The Kokoro model files (about 350 MB) download once into ~/.cache/astralis or $KOKORO_DIR.
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from astral_lib import CHIME_SECONDS, ROOT, audio_name, load_json, script_paths, split_phrases  # noqa: E402
+
+SR = 24000
+PIPELINE = "2027-01-a"
+MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+MODEL_FILES = ["kokoro-v1.0.onnx", "voices-v1.0.bin"]
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------- voice ----------
+
+def model_dir():
+    d = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "astralis"))
+    d.mkdir(parents=True, exist_ok=True)
+    for name in MODEL_FILES:
+        f = d / name
+        if not f.exists() or f.stat().st_size < 1_000_000:
+            log(f"downloading {name} ...")
+            urllib.request.urlretrieve(MODEL_URL + name, f)
+    return d
+
+
+class Voice:
+    def __init__(self, cfg):
+        from kokoro_onnx import Kokoro
+        d = model_dir()
+        self.k = Kokoro(str(d / MODEL_FILES[0]), str(d / MODEL_FILES[1]))
+        self.cfg = cfg
+        blend = cfg.get("blend") or {}
+        if blend:
+            total = sum(blend.values())
+            self.voice = sum(self.k.get_voice_style(n) * (w / total) for n, w in blend.items())
+        else:
+            self.voice = cfg["voice"]
+        self.cache = {}
+
+    def say(self, text):
+        if text not in self.cache:
+            samples, sr = self.k.create(text, voice=self.voice, speed=float(self.cfg["speed"]), lang=self.cfg.get("lang", "en-us"))
+            assert sr == SR, sr
+            self.cache[text] = trim(np.asarray(samples, dtype=np.float32))
+        return self.cache[text]
+
+
+def trim(x, floor_db=-46, margin=0.035):
+    if len(x) == 0:
+        return x
+    peak = np.max(np.abs(x)) or 1.0
+    thr = peak * 10 ** (floor_db / 20)
+    idx = np.where(np.abs(x) > thr)[0]
+    if len(idx) == 0:
+        return x[:0]
+    m = int(margin * SR)
+    a, b = max(0, idx[0] - m), min(len(x), idx[-1] + m)
+    y = x[a:b].copy()
+    f = min(int(0.012 * SR), len(y) // 4)
+    if f > 0:
+        ramp = np.linspace(0, 1, f, dtype=np.float32)
+        y[:f] *= ramp
+        y[-f:] *= ramp[::-1]
+    return y
+
+
+def chime():
+    """A soft singing-bowl chime, about 3 s."""
+    t = np.arange(int(CHIME_SECONDS * SR)) / SR
+    tone = np.zeros_like(t)
+    for ratio, amp, decay in [(1.0, 1.0, 1.1), (2.76, 0.45, 0.7), (5.40, 0.18, 0.45), (8.93, 0.06, 0.3)]:
+        tone += amp * np.sin(2 * np.pi * 528 * ratio * t) * np.exp(-t / decay)
+    attack = np.minimum(1, t / 0.008)
+    tone *= attack
+    return (tone / np.max(np.abs(tone)) * 0.32).astype(np.float32)
+
+
+# ---------- assembly ----------
+
+def render(script, voice):
+    pieces = []
+    def silence(sec):
+        pieces.append(np.zeros(int(round(sec * SR)), dtype=np.float32))
+    bell = None
+    for seg in script["segments"]:
+        gain = 10 ** (float(seg.get("gain", 0)) / 20)
+        if seg.get("chime"):
+            bell = bell if bell is not None else chime()
+            pieces.append(bell)
+        say = seg.get("say", "")
+        if say:
+            for kind, val in split_phrases(say):
+                if kind == "gap":
+                    silence(val)
+                else:
+                    pieces.append(voice.say(val) * gain)
+        silence(float(seg.get("pause", 0)))
+    return np.concatenate(pieces) if pieces else np.zeros(1, dtype=np.float32)
+
+
+def reverb(x, seconds, wet):
+    """Gentle synthetic room: decaying filtered noise, 18 ms pre-delay. Silence stays exact zero after the tail."""
+    if wet <= 0:
+        return x
+    from scipy.signal import lfilter, oaconvolve
+    rng = np.random.default_rng(7)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    noise = rng.standard_normal(n) * np.exp(-6.9 * t / seconds)
+    noise = lfilter([0.18], [1, -0.82], noise)          # darken the tail
+    ir = np.concatenate([np.zeros(int(0.018 * SR)), noise])
+    ir /= np.sqrt(np.sum(ir ** 2))
+    tail = oaconvolve(x, ir)[: len(x)].astype(np.float32)
+    return (x + wet * tail).astype(np.float32)
+
+
+def ffmpeg(args):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y"] + args, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-2000:])
+    return r.stderr
+
+
+def master(wav_path, mp3_path, seconds, proc):
+    eq = proc["eq"]
+    lufs, tp = proc["lufs"], proc["truePeak"]
+    out = ffmpeg(["-i", str(wav_path), "-af", f"{eq},loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"])
+    js = json.loads(out[out.rindex("{"): out.rindex("}") + 1])
+    fade_out_start = max(0.0, seconds - proc["fadeOut"])
+    chain = (f"{eq},loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
+             f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true,"
+             f"aresample={SR},afade=t=in:d={proc['fadeIn']},afade=t=out:st={fade_out_start:.2f}:d={proc['fadeOut']}")
+    ffmpeg(["-i", str(wav_path), "-af", chain, "-ac", "1", "-ar", str(SR), "-c:a", "libmp3lame", "-q:a", "6",
+            "-id3v2_version", "3", "-metadata", "artist=Astralis", str(mp3_path)])
+
+
+# ---------- bookkeeping ----------
+
+def script_hash(script, voice_cfg, proc):
+    payload = json.dumps({"s": script["segments"], "v": voice_cfg, "p": proc, "pipe": PIPELINE}, sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def meta_path(out_dir, sid):
+    return out_dir / "meta" / f"{sid}.json"
+
+
+def needs_build(script, out_dir, h):
+    mp = meta_path(out_dir, script["id"])
+    if not mp.exists():
+        return True
+    meta = load_json(mp)
+    return meta.get("hash") != h or not (out_dir / meta.get("file", "-")).exists()
+
+
+def build_one(script, voice, out_dir, h, proc):
+    t0 = time.time()
+    name = audio_name(script) + ".mp3"
+    audio = render(script, voice)
+    audio = reverb(audio, proc["reverbSeconds"], proc["reverbWet"])
+    seconds = len(audio) / SR
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "dry.wav"
+        sf.write(wav, audio, SR, subtype="FLOAT")
+        (out_dir / "meta").mkdir(parents=True, exist_ok=True)
+        master(wav, out_dir / name, seconds, proc)
+    size = (out_dir / name).stat().st_size
+    meta = {"id": script["id"], "file": name, "hash": h, "seconds": round(seconds, 1), "bytes": size,
+            "voice": voice.cfg.get("voice"), "blend": voice.cfg.get("blend"), "speed": voice.cfg.get("speed"),
+            "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    meta_path(out_dir, script["id"]).write_text(json.dumps(meta, indent=1) + "\n")
+    log(f"  built {name}: {seconds/60:.1f} min, {size/1e6:.2f} MB, in {time.time()-t0:.0f} s")
+    return meta
+
+
+def build_joined(out_dir, catalog_sessions):
+    """Optional: one file per core session in its Standard form, for players that can't chain files in the background."""
+    joined = out_dir / "joined"
+    joined.mkdir(exist_ok=True)
+    metas = {p.stem: load_json(p) for p in (out_dir / "meta").glob("*.json")}
+    for s in catalog_sessions:
+        if s["kind"] != "core" or s["id"] not in metas:
+            continue
+        protect = s["part"] in ("IV", "V", "VI")
+        order = ["M1", "M2"] + (["M5", "M4"] if protect else []) + [s["id"], "M6"]
+        if not all(o in metas for o in order):
+            continue
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
+            for o in order:
+                lst.write(f"file '{(out_dir / metas[o]['file']).resolve()}'\n")
+        target = joined / metas[s["id"]]["file"].replace(".mp3", "-standard.mp3")
+        ffmpeg(["-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", str(target)])
+        log(f"  joined {target.name}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="en")
+    ap.add_argument("--only", default="")
+    ap.add_argument("--shard", default="")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--preset", default="")
+    ap.add_argument("--joined", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+
+    cfg = load_json(ROOT / "scripts" / "voice.json")
+    voice_cfg = dict(cfg[a.lang])
+    if a.preset:
+        voice_cfg.update({k: v for k, v in cfg["presets"][a.preset].items() if k != "note"})
+    proc = cfg["processing"]
+    out_dir = Path(a.out) if a.out else ROOT / "audio" / ("hi-en" if a.lang == "hi-en" else a.lang)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    scripts = [load_json(p) for p in script_paths()]
+    if a.only:
+        want = {x.strip() for x in a.only.split(",")}
+        scripts = [s for s in scripts if s["id"] in want]
+    if a.shard:
+        k, n = (int(x) for x in a.shard.split("/"))
+        scripts.sort(key=lambda s: -len(json.dumps(s["segments"])))   # longest first, then deal round-robin
+        scripts = [s for i, s in enumerate(scripts) if i % n == k - 1]
+
+    todo = []
+    for s in scripts:
+        h = script_hash(s, voice_cfg, proc)
+        if a.force or needs_build(s, out_dir, h):
+            todo.append((s, h))
+    log(f"{len(todo)} of {len(scripts)} script(s) to build for '{a.lang}' with voice {voice_cfg.get('blend') or voice_cfg['voice']} at speed {voice_cfg['speed']}")
+    for s, _ in todo:
+        log(f"  - {s['id']} {s['title']}")
+    if a.check or not todo:
+        if a.joined and not a.check:
+            build_joined(out_dir, load_json(ROOT / "content" / "catalog.json")["sessions"])
+        return
+    voice = Voice(voice_cfg)
+    for s, h in todo:
+        build_one(s, voice, out_dir, h, proc)
+    if a.joined:
+        build_joined(out_dir, load_json(ROOT / "content" / "catalog.json")["sessions"])
+
+
+if __name__ == "__main__":
+    main()

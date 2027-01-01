@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Astralis</title>
+  <meta name="description" content="Slow guided meditations for astral projection, built from all 30 chapters of the book.">
+  <meta name="theme-color" content="#0a0c1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Astralis">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css?v=__BUILD__">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars s1"></div><div class="stars s2"></div><div class="nebula"></div></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e5b5"/><stop offset="1" stop-color="#cfa257"/></linearGradient>
+      <symbol id="logo" viewBox="0 0 64 64">
+        <g fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18"/>
+          <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" opacity=".7"/>
+          <path d="M32 4V60M8 18L56 46M56 18L8 46" opacity=".45"/>
+        </g>
+        <g fill="#f3dca6"><circle cx="32" cy="4" r="2.4"/><circle cx="56" cy="18" r="2"/><circle cx="56" cy="46" r="2"/><circle cx="32" cy="60" r="2.4"/><circle cx="8" cy="46" r="2"/><circle cx="8" cy="18" r="2"/><circle cx="32" cy="32" r="3"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="app" tabindex="-1"></main>
+  <div id="sheet" class="sheet" hidden></div>
+
+  <section id="player" class="player" hidden aria-label="Player"></section>
+  <div id="mini" class="mini" hidden></div>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#/home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/><path d="M12 9.5l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z" class="fill"/></svg><span>Home</span></a>
+    <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/><path d="M18.5 15.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/></svg><span>Techniques</span></a>
+    <a href="#/sound" data-tab="sound"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg><span>Sound Lab</span></a>
+    <a href="#/journal" data-tab="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/><path d="M15.5 14.5a2.5 2.5 0 1 1-2.2-2.5 2 2 0 0 0 2.2 2.5z"/></svg><span>Journal</span></a>
+    <a href="#/atlas" data-tab="atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-18 12 12)"/></svg><span>Atlas</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <audio id="voice" preload="auto" playsinline></audio>
+  <script type="module" src="js/app.js?v=__BUILD__"></script>
+</body>
+</html>

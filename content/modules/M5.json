@@ -1,0 +1,32 @@
+{
+  "id": "M5",
+  "title": "Intention",
+  "part": "",
+  "chapters": [
+    23,
+    25
+  ],
+  "kind": "module",
+  "targetMinutes": 3,
+  "bestTime": "",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "",
+  "segments": [
+    {"say": "Now... let your intention become clear.", "pause": 6},
+    {"say": "What would you like from this practice?", "pause": 8},
+    {"say": "Perhaps to stay aware... as the body sleeps.", "pause": 6},
+    {"say": "Perhaps to explore... or to meet a guide.", "pause": 6},
+    {"say": "Choose one simple intention.", "pause": 5},
+    {"say": "Say it silently... once... and clearly.", "pause": 12},
+    {"say": "Now your safety statement.", "pause": 4},
+    {"say": "Silently say... Only positive beings and safe spaces.", "pause": 8},
+    {"say": "Only positive beings and safe spaces.", "pause": 10},
+    {"say": "And now your return signal.", "pause": 4},
+    {"say": "Let it be one deep breath... and the feel of your fingers.", "pause": 6},
+    {"say": "Whenever you choose... that signal brings you home.", "pause": 6},
+    {"say": "Your intention is set.", "pause": 6},
+    {"say": "Now let it go... and trust it.", "pause": 12}
+  ]
+}

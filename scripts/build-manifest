@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Write content/manifest.json: every session and module with its title, part, chapters, kind,
+minutes, audio file and size in MB, plus the lesson index. Prints the totals.
+
+Status of each item:
+  ready     - audio exists and matches the current script
+  recording - the script exists but its audio is missing or out of date
+  planned   - listed in the catalog, script not written yet
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from astral_lib import CONTENT, ROOT, audio_name, catalog, estimate, load_json  # noqa: E402
+
+
+def current_hash(script, voice_cfg, proc):
+    import hashlib
+    src = (ROOT / "scripts" / "build-audio").read_text()
+    pipe = src.split('PIPELINE = "')[1].split('"')[0]
+    payload = json.dumps({"s": script["segments"], "v": voice_cfg, "p": proc, "pipe": pipe}, sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def main(lang="en"):
+    cat = catalog()
+    cfg = load_json(ROOT / "scripts" / "voice.json")
+    voice_cfg, proc = cfg[lang], cfg["processing"]
+    audio_dir = ROOT / "audio" / lang
+    items = []
+    total_bytes = 0
+    recorded_seconds = 0.0
+
+    def entry(base, folder):
+        nonlocal total_bytes, recorded_seconds
+        sid = base["id"]
+        spath = CONTENT / folder / f"{sid}.json"
+        e = dict(base)
+        e["status"] = "planned"
+        if spath.exists():
+            script = load_json(spath)
+            est = estimate(script)
+            e["estMinutes"] = est["minutes"]
+            e["words"] = est["words"]
+            for k in ("journalPrompt", "safetyNote", "bestTime", "soundBed", "headphones"):
+                if script.get(k) not in (None, "") and k not in e:
+                    e[k] = script[k]
+            e["status"] = "recording"
+            name = audio_name(script) + ".mp3"
+            e["file"] = f"audio/{lang}/{name}"
+            mp = audio_dir / "meta" / f"{sid}.json"
+            if mp.exists() and (audio_dir / name).exists():
+                meta = load_json(mp)
+                if meta.get("hash") == current_hash(script, voice_cfg, proc):
+                    e["status"] = "ready"
+                    e["seconds"] = meta["seconds"]
+                    e["sizeMB"] = round(meta["bytes"] / 1e6, 2)
+                    total_bytes += meta["bytes"]
+                    recorded_seconds += meta["seconds"]
+        return e
+
+    modules = [entry(m, "modules") for m in cat["modules"]]
+    sessions = [entry(s, "sessions") for s in cat["sessions"]]
+    lessons = []
+    for p in sorted((CONTENT / "lessons").glob("*.json")):
+        L = load_json(p)
+        lessons.append({k: L[k] for k in ("id", "chapter", "part", "title", "subtitle")})
+
+    manifest = {
+        "app": "Astralis",
+        "lang": lang,
+        "voice": {"voice": voice_cfg.get("voice"), "blend": voice_cfg.get("blend"), "speed": voice_cfg.get("speed")},
+        "parts": cat["parts"],
+        "stages": cat["stages"],
+        "modules": modules,
+        "sessions": sessions,
+        "lessons": lessons,
+        "totals": {
+            "sessions": len(sessions),
+            "ready": sum(1 for s in sessions if s["status"] == "ready"),
+            "scripts": sum(1 for s in sessions if s["status"] != "planned"),
+            "recordedMinutes": round(recorded_seconds / 60, 1),
+            "audioMB": round(total_bytes / 1e6, 1),
+        },
+    }
+    (CONTENT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    t = manifest["totals"]
+    print(f"manifest: {t['sessions']} sessions, {t['scripts']} scripted, {t['ready']} with audio; "
+          f"modules ready {sum(1 for m in modules if m['status']=='ready')}/7; "
+          f"recorded {t['recordedMinutes']} min, audio {t['audioMB']} MB (repo budget 1 GB)")
+
+
+if __name__ == "__main__":
+    main(*(sys.argv[1:2] or ["en"]))

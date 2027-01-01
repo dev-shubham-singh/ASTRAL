@@ -1,0 +1,31 @@
+{
+  "id": "M4",
+  "title": "Protective light",
+  "part": "",
+  "chapters": [
+    21
+  ],
+  "kind": "module",
+  "targetMinutes": 3,
+  "bestTime": "",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "",
+  "segments": [
+    {"say": "Now... imagine a soft light above your head.", "pause": 6},
+    {"say": "Like a small... gentle sun.", "pause": 6},
+    {"say": "Its light may be white... or gold.", "pause": 4},
+    {"say": "Let it be whichever feels right.", "pause": 6},
+    {"say": "Let the light flow down over you... slowly.", "pause": 7},
+    {"say": "Over your head... your shoulders... your whole body.", "pause": 8},
+    {"say": "It spreads outward... into a sphere around you.", "pause": 7},
+    {"say": "A sphere of light... bright and flexible.", "pause": 7},
+    {"say": "With each breath in... it grows brighter.", "pause": 7},
+    {"say": "With each breath out... it grows denser.", "pause": 8},
+    {"say": "Silently say... Only love and light may enter.", "pause": 8},
+    {"say": "Only love and light may enter.", "pause": 10},
+    {"say": "You are safe within this light.", "pause": 6},
+    {"say": "It moves with you... wherever you go.", "pause": 12}
+  ]
+}

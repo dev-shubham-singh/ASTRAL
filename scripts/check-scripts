@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Check every script against the pacing rules in the master prompt.
+
+  python3 scripts/check-scripts            # all scripts
+  python3 scripts/check-scripts 34 M1      # only these ids
+
+Prints word count, total silence and estimated minutes for each script,
+and exits with status 1 if any rule is broken.
+"""
+import re
+import sys
+
+from astral_lib import catalog, estimate, load_json, script_paths, sentences_of, words_in
+
+IMPERATIVES = {"breathe", "feel", "let", "imagine", "notice", "relax", "move", "open", "close", "turn",
+               "climb", "roll", "touch", "look", "say", "repeat", "rest", "hold", "release", "tense",
+               "bring", "allow", "visualize", "picture", "see", "set", "choose", "float", "pull", "reach",
+               "take", "return", "slide", "drift", "stay", "keep", "lift", "send", "ask", "listen"}
+
+
+def target_minutes(script, cat):
+    if script.get("targetMinutes"):
+        return float(script["targetMinutes"])
+    for m in cat["modules"] + cat["sessions"]:
+        if m["id"] == script["id"]:
+            return float(m["minutes"])
+    return None
+
+
+def check(path, cat):
+    s = load_json(path)
+    problems, warnings = [], []
+    est = estimate(s)
+    target = target_minutes(s, cat)
+    if target:
+        diff = (est["minutes"] - target) / target
+        if abs(diff) > 0.10:
+            problems.append(f"estimated {est['minutes']} min is {diff:+.0%} from the {target} min target")
+    for i, seg in enumerate(s["segments"], 1):
+        say = seg.get("say", "")
+        p = seg.get("pause", 0)
+        if not (2 <= p <= 120):
+            problems.append(f"segment {i}: pause {p} s is outside 2 to 120")
+        if len(say) >= 200:
+            problems.append(f"segment {i}: say is {len(say)} characters (limit 199)")
+        if "!" in say:
+            problems.append(f"segment {i}: exclamation mark")
+        for sent in sentences_of(say):
+            n = words_in(sent)
+            if n > 12:
+                problems.append(f"segment {i}: {n}-word sentence: {sent}")
+            clauses = re.split(r"\band\b|,", sent.lower())
+            starts = [c.strip().split(" ")[0] for c in clauses if c.strip()]
+            if sum(1 for w in starts if w in IMPERATIVES) > 1:
+                warnings.append(f"segment {i}: maybe two instructions: {sent}")
+    if s.get("kind") == "core" and s.get("id") not in ("01", "02", "03"):
+        if not any(seg.get("pause", 0) >= 30 for seg in s["segments"]):
+            problems.append("technique core has no open silence of 30 s or more")
+    if est["longest_silence"] > 180 and s.get("id") != "M7":
+        problems.append("a silence is longer than 3 minutes")
+    return s, est, target, problems, warnings
+
+
+def main():
+    cat = catalog()
+    only = set(sys.argv[1:])
+    failed = 0
+    for path in script_paths():
+        sid = path.stem
+        if only and sid not in only:
+            continue
+        s, est, target, problems, warnings = check(path, cat)
+        status = "OK " if not problems else "FIX"
+        print(f"{status} {sid:>3} {s['title'][:42]:<42} words {est['words']:>5}  silence {est['silence']:>6.0f} s  "
+              f"estimated {est['minutes']:>5.1f} min  (target {target})")
+        for p in problems:
+            print("      ! " + p)
+        for w in warnings:
+            print("      ? " + w)
+        failed += bool(problems)
+    if failed:
+        print(f"\n{failed} script(s) need fixing")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

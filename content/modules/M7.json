@@ -1,0 +1,31 @@
+{
+  "id": "M7",
+  "title": "Drift-to-sleep ending",
+  "part": "",
+  "chapters": [
+    5,
+    11
+  ],
+  "kind": "module",
+  "targetMinutes": 5,
+  "bestTime": "",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "",
+  "segments": [
+    {"say": "Now... there is nothing more to do.", "pause": 7},
+    {"say": "If sleep comes... let it come.", "pause": 9},
+    {"say": "If you drift into sleep... you are still practising.", "pause": 9},
+    {"say": "Sleep is welcome here.", "pause": 9},
+    {"say": "Before you go... set one small intention.", "pause": 6},
+    {"say": "Silently say... I will remember.", "pause": 9},
+    {"say": "When I wake... I will lie still... and remember.", "pause": 12},
+    {"say": "I will remember.", "pause": 14, "gain": -2.0},
+    {"say": "Let your breath grow slow... and soft.", "pause": 14, "gain": -3.0},
+    {"say": "Let the body sleep.", "pause": 16, "gain": -5.0},
+    {"say": "Let the mind drift... wherever it wishes.", "pause": 22, "gain": -7.0},
+    {"say": "Rest now.", "pause": 25, "gain": -9.0},
+    {"say": "Rest.", "pause": 100, "gain": -11.0}
+  ]
+}

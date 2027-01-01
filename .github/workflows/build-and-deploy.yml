@@ -1,0 +1,140 @@
+name: Build audio and deploy
+
+# On every push to main: build the audio for any script that is new or changed (in 4 parallel shards),
+# commit the MP3s back to the repo, rebuild content/manifest.json, and publish the site to GitHub Pages.
+# Run it by hand from the Actions tab to force a rebuild or try another voice preset.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild all audio, even if unchanged"
+        type: boolean
+        default: false
+      only:
+        description: "Only these ids, comma separated, e.g. M1,34 (blank = all)"
+        type: string
+        default: ""
+      preset:
+        description: "Voice preset from scripts/voice.json: soft, warm-soft or warm (blank = default)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: astralis-build
+  cancel-in-progress: false
+
+env:
+  BUILD_ARGS: >-
+    ${{ inputs.force && '--force' || '' }}
+    ${{ inputs.only && format('--only {0}', inputs.only) || '' }}
+    ${{ inputs.preset && format('--preset {0}', inputs.preset) || '' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Check the scripts against the pacing rules
+        run: python3 scripts/check-scripts || echo "::warning::Some scripts are outside the pacing rules (see log)"
+      - id: plan
+        name: Count audio to build
+        run: |
+          python3 scripts/build-audio --check $BUILD_ARGS | tee plan.txt
+          echo "todo=$(head -1 plan.txt | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+  audio:
+    needs: plan
+    if: needs.plan.outputs.todo != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - name: Install ffmpeg
+        run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/astralis
+          key: kokoro-model-v1.0
+      - run: pip install -r scripts/requirements.txt
+      - name: Build audio (shard ${{ matrix.shard }} of 4)
+        run: python3 scripts/build-audio --shard ${{ matrix.shard }}/4 $BUILD_ARGS
+      - name: Collect new files
+        run: |
+          mkdir -p staging
+          git ls-files --others --modified audio/ | while read -r f; do
+            mkdir -p "staging/$(dirname "${f#audio/en/}")"; cp "$f" "staging/${f#audio/en/}"; done
+          find staging -type f | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.shard }}
+          path: staging/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  publish:
+    needs: [plan, audio]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          merge-multiple: true
+          path: audio/en/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the manifest
+        run: python3 scripts/build-manifest
+      - name: Commit audio and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio content/manifest.json
+          if git diff --cached --quiet; then echo "nothing new to commit"; else
+            git commit -m "Build audio and manifest [skip ci]"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git*' --exclude 'scripts' --exclude 'staging' --exclude '_site' --exclude '*.md' ./ _site/
+          build="${GITHUB_SHA::7}-$(date +%s)"
+          sed -i "s/__BUILD__/$build/g" _site/sw.js _site/index.html
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

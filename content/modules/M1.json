@@ -1,0 +1,33 @@
+{
+  "id": "M1",
+  "title": "Arrival and settling",
+  "part": "",
+  "chapters": "all",
+  "kind": "module",
+  "targetMinutes": 3,
+  "bestTime": "",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "",
+  "segments": [
+    {"say": "Welcome.", "pause": 4},
+    {"say": "There is nowhere else you need to be.", "pause": 5},
+    {"say": "Let yourself arrive... just as you are.", "pause": 6},
+    {"say": "You may lie on your back.", "pause": 4},
+    {"say": "Or rest in any way that feels easy.", "pause": 6},
+    {"say": "Let your arms rest softly by your sides.", "pause": 5},
+    {"say": "When you are ready... let your eyes gently close.", "pause": 7},
+    {"say": "Let your body settle... into the surface beneath you.", "pause": 7},
+    {"say": "Just notice your breath... as it is.", "pause": 8},
+    {"say": "Breathe in slowly...", "pause": 4},
+    {"say": "and let it go.", "pause": 8},
+    {"say": "Once more... in...", "pause": 4},
+    {"say": "and out.", "pause": 10},
+    {"say": "Your body can rest now.", "pause": 6},
+    {"say": "Your mind stays softly awake... like a candle in a still room.", "pause": 8},
+    {"say": "You can return at any moment... simply by moving your fingers.", "pause": 7},
+    {"say": "For now... you are safe.", "pause": 5},
+    {"say": "You are allowed to rest.", "pause": 8}
+  ]
+}

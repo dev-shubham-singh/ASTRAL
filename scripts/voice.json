@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "en": {
+    "engine": "kokoro",
+    "voice": "af_nicole",
+    "blend": {},
+    "speed": 0.74,
+    "lang": "en-us"
+  },
+  "presets": {
+    "soft": {
+      "voice": "af_nicole",
+      "blend": {},
+      "speed": 0.74,
+      "note": "Soft, close and breathy. About 108 words a minute while talking. The default."
+    },
+    "warm-soft": {
+      "voice": "af_nicole",
+      "blend": {
+        "af_nicole": 0.65,
+        "af_heart": 0.35
+      },
+      "speed": 0.68,
+      "note": "Softness of Nicole with some of Heart's warmth and clarity."
+    },
+    "warm": {
+      "voice": "af_heart",
+      "blend": {},
+      "speed": 0.62,
+      "note": "Clear and warm, less breathy. Slowed a lot to reach meditation pace, so it can sound drawn out."
+    }
+  },
+  "processing": {
+    "reverbWet": 0.11,
+    "reverbSeconds": 0.75,
+    "lufs": -19,
+    "truePeak": -1.5,
+    "fadeIn": 1,
+    "fadeOut": 3,
+    "eq": "highpass=f=60,equalizer=f=220:t=q:w=1.2:g=1.2,treble=g=-2.5:f=6500,deesser=i=0.3"
+  }
+}

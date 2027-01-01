@@ -1,0 +1,62 @@
+{
+ "id": "15",
+ "chapter": 15,
+ "part": "III",
+ "title": "Sound, frequency and binaural beats",
+ "subtitle": "Using audio aids to induce projection",
+ "sections": [
+  {
+   "h": "Brainwave states",
+   "cols": [
+    "State",
+    "Frequency",
+    "Feels like"
+   ],
+   "rows": [
+    [
+     "Beta",
+     "13 to 30 Hz",
+     "Alert waking"
+    ],
+    [
+     "Alpha",
+     "8 to 12 Hz",
+     "Relaxed, meditative"
+    ],
+    [
+     "Theta",
+     "4 to 7 Hz",
+     "Deep meditation, hypnagogia, early sleep"
+    ],
+    [
+     "Delta",
+     "0.5 to 4 Hz",
+     "Deep sleep"
+    ]
+   ]
+  },
+  {
+   "h": "How binaural beats work",
+   "p": "Two slightly different tones, one in each ear through headphones, make the brain perceive a third beat at the difference: 200 Hz left and 210 Hz right gives 10 Hz. Projection usually means moving into theta while staying aware, and the book suggests mid-theta, 5 to 7 Hz. Isochronic tones pulse a single tone on and off and need no headphones. Pink noise masks distractions; rain and waves calm and ground."
+  },
+  {
+   "h": "Using them well",
+   "items": [
+    "Good stereo headphones for binaural beats",
+    "Theta (4 to 7 Hz) for deep trance",
+    "Sessions of 15 to 30 minutes",
+    "Pair with relaxation and focus, or with the rope, roll-out or hypnagogic practices",
+    "Never while driving or doing anything that needs full attention"
+   ]
+  },
+  {
+   "h": "Cautions",
+   "items": [
+    "Keep the volume comfortable",
+    "Some people find beats unsettling or ineffective",
+    "Don't rely on them so much that your own skill stalls",
+    "They support practice; they don't replace it"
+   ]
+  }
+ ]
+}

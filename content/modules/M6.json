@@ -1,0 +1,37 @@
+{
+  "id": "M6",
+  "title": "Gentle return",
+  "part": "",
+  "chapters": [
+    4,
+    12,
+    23
+  ],
+  "kind": "module",
+  "targetMinutes": 3,
+  "bestTime": "",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "",
+  "segments": [
+    {"say": "Now... slowly... begin to return.", "pause": 6},
+    {"say": "There is no rush.", "pause": 5},
+    {"say": "Take a slow... deep breath in.", "pause": 4},
+    {"say": "And let it go.", "pause": 7},
+    {"say": "Another slow breath... in.", "pause": 4},
+    {"say": "And out.", "pause": 7},
+    {"say": "One more... in.", "pause": 4},
+    {"say": "And out... softly.", "pause": 8},
+    {"say": "Feel the weight of your body again.", "pause": 6},
+    {"say": "Feel the bed... or the floor... holding you.", "pause": 7},
+    {"say": "Feel your hands... and your feet.", "pause": 6},
+    {"say": "Gently move your fingers.", "pause": 6},
+    {"say": "And your toes.", "pause": 6},
+    {"say": "Let a little movement return... in your own time.", "pause": 8},
+    {"say": "When you are ready... let your eyes open slowly.", "pause": 8},
+    {"say": "Let the light come in... softly.", "pause": 6},
+    {"say": "Take a moment before you move on.", "pause": 6},
+    {"say": "Notice how you feel now.", "pause": 8}
+  ]
+}
