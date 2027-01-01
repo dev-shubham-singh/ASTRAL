@@ -1,0 +1,39 @@
+{
+  "id": "74",
+  "title": "Post-journey recall",
+  "part": "VI",
+  "chapters": [
+    29
+  ],
+  "kind": "solo",
+  "targetMinutes": 8,
+  "bestTime": "straight after a journey",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "Write everything you recall, even fragments.",
+  "segments": [
+    {"say": "Welcome back.", "pause": 10},
+    {"say": "Stay still.", "pause": 10},
+    {"say": "Don't move yet.", "pause": 10},
+    {"say": "Keep your eyes closed.", "pause": 10},
+    {"say": "Let the journey come back to you.", "pause": 10},
+    {"say": "Memories fade quickly... so gather them now.", "pause": 10},
+    {"say": "What did you see?", "pause": 10},
+    {"say": "Places... colours... beings.", "pause": 20},
+    {"say": "What did you hear?", "pause": 10},
+    {"say": "Voices... music... sounds.", "pause": 20},
+    {"say": "What did you feel?", "pause": 10},
+    {"say": "In your body... and in your heart.", "pause": 20},
+    {"say": "Were there any symbols?", "pause": 10},
+    {"say": "An object... a shape... an animal.", "pause": 20},
+    {"say": "What was the emotional tone of the journey?", "pause": 10},
+    {"say": "Light... heavy... peaceful... intense.", "pause": 15},
+    {"say": "The emotional tone often holds the lesson.", "pause": 10},
+    {"say": "Is there anything else... even a fragment?", "pause": 120},
+    {"say": "Now... slowly... take a breath.", "pause": 10},
+    {"say": "Gently move your fingers.", "pause": 10},
+    {"say": "Open your eyes.", "pause": 10},
+    {"say": "And write it all down now.", "pause": 10}
+  ]
+}

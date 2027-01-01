@@ -264,7 +264,11 @@
     "Curiosity over belief"
    ],
    "journalPrompt": "What did it feel like to imagine yourself as more than your body?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.0,
+   "words": 260,
+   "headphones": false,
+   "file": "audio/en/01-more-than-the-body.mp3"
   },
   {
    "id": "02",
@@ -286,7 +290,11 @@
     "Finer, faster vibration"
    ],
    "journalPrompt": "Which layer of your subtle body felt most alive today?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.99,
+   "words": 382,
+   "headphones": false,
+   "file": "audio/en/02-your-subtle-body.mp3"
   },
   {
    "id": "03",
@@ -305,7 +313,11 @@
     "The intention to test it yourself and keep careful records"
    ],
    "journalPrompt": "What would you like to test for yourself first?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 8.0,
+   "words": 218,
+   "headphones": false,
+   "file": "audio/en/03-open-investigator.mp3"
   },
   {
    "id": "04",
@@ -329,7 +341,11 @@
     "Open receptivity in silence"
    ],
    "journalPrompt": "Which sensations came during the open silence at the end?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 34.99,
+   "words": 692,
+   "headphones": false,
+   "file": "audio/en/04-mind-body-synchronization-ritual.mp3"
   },
   {
    "id": "05",
@@ -347,7 +363,11 @@
     "Tension melting like ice in the sun"
    ],
    "journalPrompt": "Where was your body holding the most tension?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 12.0,
+   "words": 318,
+   "headphones": false,
+   "file": "audio/en/05-progressive-muscle-relaxation.mp3"
   },
   {
    "id": "06",
@@ -367,7 +387,11 @@
     "Signs of the right state: weightless, swaying, edges fading, a hum"
    ],
    "journalPrompt": "Did you find the edge between sleep and awareness? What was it like?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 12.0,
+   "words": 268,
+   "headphones": false,
+   "file": "audio/en/06-alert-mind-relaxed-body.mp3"
   },
   {
    "id": "07",
@@ -388,7 +412,11 @@
     "Lifting off without force"
    ],
    "journalPrompt": "How would you like to respond the next time your body feels still and heavy?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 12.0,
+   "words": 288,
+   "headphones": false,
+   "file": "audio/en/07-sleep-paralysis-the-calm-approach.mp3"
   },
   {
    "id": "08",
@@ -408,7 +436,11 @@
     "Falling asleep still counts as practice"
    ],
    "journalPrompt": "What images, colours or sounds appeared as you drifted?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.02,
+   "words": 257,
+   "headphones": false,
+   "file": "audio/en/08-hypnagogic-state-exploration.mp3"
   },
   {
    "id": "09",
@@ -428,7 +460,11 @@
     "Drawing back down and reconnecting"
    ],
    "journalPrompt": "What did the silver cord look or feel like?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 12.01,
+   "words": 236,
+   "headphones": false,
+   "file": "audio/en/09-visualizing-body-separation.mp3"
   },
   {
    "id": "10",
@@ -449,7 +485,11 @@
     "I am safe. I am ready to explore."
    ],
    "journalPrompt": "What did you let go of tonight?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.0,
+   "words": 205,
+   "headphones": false,
+   "file": "audio/en/10-emotional-grounding-before-sleep.mp3"
   },
   {
    "id": "11",
@@ -469,7 +509,11 @@
     "Then open the journal"
    ],
    "journalPrompt": "What do you remember from the night, even a fragment?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 6.0,
+   "words": 140,
+   "headphones": false,
+   "file": "audio/en/11-morning-recall.mp3"
   },
   {
    "id": "12",
@@ -489,7 +533,11 @@
     "I am safe. I am protected. I am grounded."
    ],
    "journalPrompt": "Describe your safe place. What did you see, hear and smell there?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.79,
+   "words": 251,
+   "headphones": false,
+   "file": "audio/en/12-creating-a-safe-space-within.mp3"
   },
   {
    "id": "13",
@@ -507,7 +555,11 @@
     "I release fear. I welcome courage."
    ],
    "journalPrompt": "What did the fear feel like as it left with the breath?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 9.99,
+   "words": 174,
+   "headphones": false,
+   "file": "audio/en/13-releasing-fear-through-breath.mp3"
   },
   {
    "id": "14",
@@ -528,7 +580,11 @@
     "I am ready to explore."
    ],
    "journalPrompt": "Which affirmation felt most true for you?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 9.98,
+   "words": 181,
+   "headphones": false,
+   "file": "audio/en/14-affirmation-and-visualization-for-confidence.mp3"
   },
   {
    "id": "15",
@@ -549,7 +605,11 @@
     "I am safe. I am in control. I am free to explore."
    ],
    "journalPrompt": "If your fear were a guide, what might it be pointing to?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 4.59,
+   "words": 121,
+   "headphones": false,
+   "file": "audio/en/15-fear-dissolving-bubble-and-roots.mp3"
   },
   {
    "id": "16",
@@ -569,7 +629,11 @@
     "Personal symbols nearby"
    ],
    "journalPrompt": "What did you change in your space tonight?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 5.82,
+   "words": 135,
+   "headphones": false,
+   "file": "audio/en/16-preparing-your-sanctuary.mp3"
   },
   {
    "id": "17",
@@ -588,7 +652,11 @@
     "A light, rested body"
    ],
    "journalPrompt": "What drained your energy today, and what restored it?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.73,
+   "words": 226,
+   "headphones": false,
+   "file": "audio/en/17-daily-energy-hygiene.mp3"
   },
   {
    "id": "18",
@@ -607,7 +675,11 @@
     "Then five silent cycles"
    ],
    "journalPrompt": "How did your body feel after the belly breaths?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 6.0,
+   "words": 126,
+   "headphones": false,
+   "file": "audio/en/18-diaphragmatic-breathing.mp3"
   },
   {
    "id": "19",
@@ -626,7 +698,11 @@
     "Never strain"
    ],
    "journalPrompt": "Did your heartbeat or thoughts change during the rounds?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 6.01,
+   "words": 115,
+   "headphones": false,
+   "file": "audio/en/19-4-7-8-breathing.mp3"
   },
   {
    "id": "20",
@@ -646,7 +722,11 @@
     "Five to ten cycles, then eight silent cycles"
    ],
    "journalPrompt": "Did one side feel different from the other?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 7.98,
+   "words": 185,
+   "headphones": false,
+   "file": "audio/en/20-alternate-nostril-breathing.mp3"
   },
   {
    "id": "21",
@@ -665,7 +745,11 @@
     "Ten silent breaths"
    ],
    "journalPrompt": "What colour or quality did the light have?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 6.83,
+   "words": 126,
+   "headphones": false,
+   "file": "audio/en/21-visualized-breathing.mp3"
   },
   {
    "id": "22",
@@ -686,7 +770,11 @@
     "For experienced users only"
    ],
    "journalPrompt": "How did your energy feel afterwards?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 5.14,
+   "words": 191,
+   "headphones": false,
+   "file": "audio/en/22-breath-of-fire.mp3"
   },
   {
    "id": "23",
@@ -708,7 +796,11 @@
     "Then a calm handover"
    ],
    "journalPrompt": "Which part of the routine settled you most?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.82,
+   "words": 227,
+   "headphones": false,
+   "file": "audio/en/23-full-pre-projection-breath-routine.mp3"
   },
   {
    "id": "24",
@@ -726,7 +818,11 @@
     "Label drifting as thinking and return without frustration"
    ],
    "journalPrompt": "How often did you drift, and how did it feel to come back?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 9.99,
+   "words": 114,
+   "headphones": false,
+   "file": "audio/en/24-counting-breath.mp3"
   },
   {
    "id": "25",
@@ -745,7 +841,11 @@
     "A soft chime marks each switch"
    ],
    "journalPrompt": "How long did the flame's image stay with you?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.18,
+   "words": 173,
+   "headphones": false,
+   "file": "audio/en/25-candle-gazing.mp3"
   },
   {
    "id": "26",
@@ -764,7 +864,11 @@
     "An anchor for the edge of sleep"
    ],
    "journalPrompt": "Which part of your body was hardest to feel?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 18.02,
+   "words": 249,
+   "headphones": false,
+   "file": "audio/en/26-body-scan.mp3"
   },
   {
    "id": "27",
@@ -782,7 +886,11 @@
     "Notice subtle energy shifts"
    ],
    "journalPrompt": "What kept returning to your awareness?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.98,
+   "words": 146,
+   "headphones": false,
+   "file": "audio/en/27-open-monitoring.mp3"
   },
   {
    "id": "28",
@@ -800,7 +908,11 @@
     "So real astral scenes feel familiar and safe"
    ],
    "journalPrompt": "Which scene felt most familiar?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.99,
+   "words": 207,
+   "headphones": false,
+   "file": "audio/en/28-familiar-astral-scenes.mp3"
   },
   {
    "id": "29",
@@ -824,7 +936,11 @@
     "Then roll out, float up or step forward"
    ],
    "journalPrompt": "What appeared at the twilight threshold?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 18.0,
+   "words": 353,
+   "headphones": false,
+   "file": "audio/en/29-twilight-gateway.mp3"
   },
   {
    "id": "30",
@@ -843,7 +959,11 @@
     "Watch the imagery passively"
    ],
    "journalPrompt": "Which image or mantra did you hold, and what happened to it?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.98,
+   "words": 286,
+   "headphones": false,
+   "file": "audio/en/30-mind-awake-body-asleep.mp3"
   },
   {
    "id": "31",
@@ -862,7 +982,11 @@
     "Shift from imagining movement to feeling it"
    ],
    "journalPrompt": "When did imagining turn into feeling?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 18.0,
+   "words": 285,
+   "headphones": false,
+   "file": "audio/en/31-visualization-glide.mp3"
   },
   {
    "id": "32",
@@ -881,7 +1005,11 @@
     "Move the anchor to rocking or floating"
    ],
    "journalPrompt": "Did the anchor shift into rocking or floating?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 18.05,
+   "words": 285,
+   "headphones": false,
+   "file": "audio/en/32-sensation-anchoring.mp3"
   },
   {
    "id": "33",
@@ -903,7 +1031,11 @@
     "Choose an exit"
    ],
    "journalPrompt": "Which exit did you choose, and how far did it go?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.01,
+   "words": 239,
+   "headphones": false,
+   "file": "audio/en/33-early-morning-wake-back-to-bed.mp3"
   },
   {
    "id": "34",
@@ -951,7 +1083,11 @@
     "Lean in at the crest and slide free"
    ],
    "journalPrompt": "What did the crest of the wave feel like?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.0,
+   "words": 257,
+   "headphones": false,
+   "file": "audio/en/35-surfing-the-wave.mp3"
   },
   {
    "id": "36",
@@ -969,7 +1105,11 @@
     "Gravity gently reverses"
    ],
    "journalPrompt": "Did you feel any lift or lightness?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.98,
+   "words": 225,
+   "headphones": false,
+   "file": "audio/en/36-float-out.mp3"
   },
   {
    "id": "37",
@@ -988,7 +1128,11 @@
     "Use it to cleanse the energy field"
    ],
    "journalPrompt": "Where could you send the vibration most easily?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.01,
+   "words": 241,
+   "headphones": false,
+   "file": "audio/en/37-exploring-and-directing-vibrations.mp3"
   },
   {
    "id": "38",
@@ -1013,7 +1157,11 @@
     "Afterwards look forward, touch objects, set a destination"
    ],
    "journalPrompt": "What did the rope feel like in your hands?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 20.03,
+   "words": 366,
+   "headphones": false,
+   "file": "audio/en/38-rope-technique.mp3"
   },
   {
    "id": "39",
@@ -1030,7 +1178,11 @@
     "Climb a column of light instead of a rope"
    ],
    "journalPrompt": "How did climbing light differ from climbing a rope?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.03,
+   "words": 238,
+   "headphones": false,
+   "file": "audio/en/39-light-beam-rope.mp3"
   },
   {
    "id": "40",
@@ -1047,7 +1199,11 @@
     "An unseen helper pulls you upward as you climb"
    ],
    "journalPrompt": "What was it like to be helped upward?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.03,
+   "words": 226,
+   "headphones": false,
+   "file": "audio/en/40-assisted-pull.mp3"
   },
   {
    "id": "41",
@@ -1095,7 +1251,11 @@
     "Slide out forward like slipping from a sleeping bag"
    ],
    "journalPrompt": "How far did the forward slide go?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.99,
+   "words": 186,
+   "headphones": false,
+   "file": "audio/en/42-forward-slide.mp3"
   },
   {
    "id": "43",
@@ -1112,7 +1272,11 @@
     "Roll partly out, then stand up beside the bed"
    ],
    "journalPrompt": "What did it feel like to stand beside your bed?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.97,
+   "words": 199,
+   "headphones": false,
+   "file": "audio/en/43-half-roll-to-stand.mp3"
   },
   {
    "id": "44",
@@ -1133,7 +1297,10 @@
     "Ends with a rope or roll-out cue"
    ],
    "journalPrompt": "What happened in the long silences?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 24.94,
+   "words": 142,
+   "file": "audio/en/44-theta-drift.mp3"
   },
   {
    "id": "45",
@@ -1158,7 +1325,11 @@
     "Only a brief glance at the body"
    ],
    "journalPrompt": "What did your astral form feel like in this rehearsal?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.69,
+   "words": 281,
+   "headphones": false,
+   "file": "audio/en/45-first-steps-outside-the-body.mp3"
   },
   {
    "id": "46",
@@ -1180,7 +1351,11 @@
     "A fixed point if spinning"
    ],
    "journalPrompt": "Where did you float or fly to?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.01,
+   "words": 239,
+   "headphones": false,
+   "file": "audio/en/46-floating-and-flying.mp3"
   },
   {
    "id": "47",
@@ -1202,7 +1377,11 @@
     "Take me there"
    ],
    "journalPrompt": "Which destination did you choose, and how vivid was it?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.72,
+   "words": 214,
+   "headphones": false,
+   "file": "audio/en/47-teleportation-and-intention-travel.mp3"
   },
   {
    "id": "48",
@@ -1224,7 +1403,11 @@
     "I am here now"
    ],
    "journalPrompt": "What details of your room would you like to verify next time?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 15.0,
+   "words": 228,
+   "headphones": false,
+   "file": "audio/en/48-near-physical-zone-and-verification.mp3"
   },
   {
    "id": "49",
@@ -1245,7 +1428,11 @@
     "Reading the emotional tone to know where you are"
    ],
    "journalPrompt": "What was the emotional tone of each place you passed through?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 19.1,
+   "words": 275,
+   "headphones": false,
+   "file": "audio/en/49-journey-through-the-planes.mp3"
   },
   {
    "id": "50",
@@ -1265,7 +1452,11 @@
     "It becomes the anchor for every later journey"
    ],
    "journalPrompt": "Describe your home base so you can return to it.",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.96,
+   "words": 186,
+   "headphones": false,
+   "file": "audio/en/50-your-astral-home-base.mp3"
   },
   {
    "id": "51",
@@ -1286,7 +1477,11 @@
     "Focus on one sense if overwhelmed"
    ],
    "journalPrompt": "Which sense opened most easily?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.72,
+   "words": 214,
+   "headphones": false,
+   "file": "audio/en/51-expanded-perception.mp3"
   },
   {
    "id": "52",
@@ -1305,7 +1500,11 @@
     "I am safe. I am protected."
    ],
    "journalPrompt": "How did the shield feel around you?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 8.01,
+   "words": 159,
+   "headphones": false,
+   "file": "audio/en/52-radiant-light-shield.mp3"
   },
   {
    "id": "53",
@@ -1324,7 +1523,11 @@
     "Courage and calm"
    ],
    "journalPrompt": "Where did you feel the armour's strength most?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 8.0,
+   "words": 157,
+   "headphones": false,
+   "file": "audio/en/53-golden-armor-of-strength.mp3"
   },
   {
    "id": "54",
@@ -1344,7 +1547,11 @@
     "A refuge that travels with you"
    ],
    "journalPrompt": "What did the inside of your fortress look like?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.0,
+   "words": 175,
+   "headphones": false,
+   "file": "audio/en/54-crystal-fortress.mp3"
   },
   {
    "id": "55",
@@ -1364,7 +1571,11 @@
     "Calling a protective guide"
    ],
    "journalPrompt": "Which layer felt strongest, and which needs more care?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.72,
+   "words": 220,
+   "headphones": false,
+   "file": "audio/en/55-layered-shields-roots-and-violet-flame.mp3"
   },
   {
    "id": "56",
@@ -1385,7 +1596,11 @@
     "A gentle stretch"
    ],
    "journalPrompt": "How do you feel now, compared with before the journey?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 5.99,
+   "words": 146,
+   "headphones": false,
+   "file": "audio/en/56-after-journey-cleanse-and-grounding.mp3"
   },
   {
    "id": "57",
@@ -1407,7 +1622,11 @@
     "The heart-beam centering"
    ],
    "journalPrompt": "Who or what did you meet, and what did it feel like?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.74,
+   "words": 266,
+   "headphones": false,
+   "file": "audio/en/57-meeting-other-beings.mp3"
   },
   {
    "id": "58",
@@ -1429,7 +1648,11 @@
     "Leave at any moment"
    ],
    "journalPrompt": "What would you like to remember from this meeting?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.77,
+   "words": 189,
+   "headphones": false,
+   "file": "audio/en/58-a-loved-one-who-has-passed.mp3"
   },
   {
    "id": "59",
@@ -1452,7 +1675,11 @@
     "Ask: Where am I? What am I doing? Does this match my intention?"
    ],
    "journalPrompt": "Which trap do you think you are most likely to meet?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.77,
+   "words": 224,
+   "headphones": false,
+   "file": "audio/en/59-compass-check.mp3"
   },
   {
    "id": "60",
@@ -1473,7 +1700,11 @@
     "A cord of light drawing you back"
    ],
    "journalPrompt": "What signal will you use to return?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 4.77,
+   "words": 119,
+   "headphones": false,
+   "file": "audio/en/60-safe-return-protocol.mp3"
   },
   {
    "id": "61",
@@ -1492,7 +1723,11 @@
     "Rest and water afterwards"
    ],
    "journalPrompt": "What colours or sensations came in the healing space?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.33,
+   "words": 233,
+   "headphones": false,
+   "file": "audio/en/61-healing-space.mp3"
   },
   {
    "id": "62",
@@ -1512,7 +1747,11 @@
     "Record it at once"
    ],
    "journalPrompt": "What do you most need to learn right now?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.18,
+   "words": 245,
+   "headphones": false,
+   "file": "audio/en/62-hall-of-records.mp3"
   },
   {
    "id": "63",
@@ -1530,7 +1769,11 @@
     "Carry the feeling of success into waking life"
    ],
    "journalPrompt": "Which belief did the obstacle stand for, and how did it feel to pass through?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.42,
+   "words": 205,
+   "headphones": false,
+   "file": "audio/en/63-breaking-a-limiting-belief.mp3"
   },
   {
    "id": "64",
@@ -1550,7 +1793,11 @@
     "Sketch afterwards"
    ],
    "journalPrompt": "Sketch or describe one thing you saw.",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.18,
+   "words": 166,
+   "headphones": false,
+   "file": "audio/en/64-creative-inspiration.mp3"
   },
   {
    "id": "65",
@@ -1571,7 +1818,11 @@
     "Thank them and return"
    ],
    "journalPrompt": "What guidance did you receive, in words, images or knowing?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 16.83,
+   "words": 278,
+   "headphones": false,
+   "file": "audio/en/65-meeting-your-spirit-guide.mp3"
   },
   {
    "id": "66",
@@ -1591,7 +1842,11 @@
     "Hand on the heart in thanks"
    ],
    "journalPrompt": "What wisdom or blessing did your ancestor share?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 16.54,
+   "words": 222,
+   "headphones": false,
+   "file": "audio/en/66-meeting-a-wise-ancestor.mp3"
   },
   {
    "id": "67",
@@ -1613,7 +1868,11 @@
     "Signs of a genuine presence (calm, respects free will) versus a false one (flatters, pressures, drains)"
    ],
    "journalPrompt": "What truth did your higher self want you to remember?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.07,
+   "words": 229,
+   "headphones": false,
+   "file": "audio/en/67-meeting-your-higher-self.mp3"
   },
   {
    "id": "68",
@@ -1633,7 +1892,11 @@
     "Descend and merge back"
    ],
    "journalPrompt": "How did the surroundings change as you climbed?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 19.61,
+   "words": 246,
+   "headphones": false,
+   "file": "audio/en/68-spiral-staircase.mp3"
   },
   {
    "id": "69",
@@ -1653,7 +1916,11 @@
     "Soften excitement"
    ],
    "journalPrompt": "Which stabilizing move helped you stay longest?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.59,
+   "words": 207,
+   "headphones": false,
+   "file": "audio/en/69-prolonging-the-journey.mp3"
   },
   {
    "id": "70",
@@ -1673,7 +1940,11 @@
     "Return the way you came"
    ],
    "journalPrompt": "Which door did you choose, and what did you witness?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.61,
+   "words": 246,
+   "headphones": false,
+   "file": "audio/en/70-corridor-of-two-doors.mp3"
   },
   {
    "id": "71",
@@ -1692,7 +1963,11 @@
     "The event stays the same, its hold on you softens"
    ],
    "journalPrompt": "What did you want your younger self to know?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 13.92,
+   "words": 239,
+   "headphones": false,
+   "file": "audio/en/71-healing-your-past-self.mp3"
   },
   {
    "id": "72",
@@ -1712,7 +1987,11 @@
     "Futures are likely, not fixed"
    ],
    "journalPrompt": "Which symbols appeared, and what might they mean?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 13.93,
+   "words": 211,
+   "headphones": false,
+   "file": "audio/en/72-probability-horizon.mp3"
   },
   {
    "id": "73",
@@ -1732,7 +2011,11 @@
     "Never fill gaps with imagination"
    ],
    "journalPrompt": "List your first impressions of the target before you check it.",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 17.37,
+   "words": 232,
+   "headphones": false,
+   "file": "audio/en/73-remote-viewing-cross-training.mp3"
   },
   {
    "id": "74",
@@ -1752,7 +2035,11 @@
     "Then the journal opens"
    ],
    "journalPrompt": "Write everything you recall, even fragments.",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 7.52,
+   "words": 104,
+   "headphones": false,
+   "file": "audio/en/74-post-journey-recall.mp3"
   },
   {
    "id": "75",
@@ -1769,7 +2056,11 @@
     "Return to a powerful scene in visualization to deepen its effect"
    ],
    "journalPrompt": "What new detail appeared when you revisited the scene?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 11.98,
+   "words": 165,
+   "headphones": false,
+   "file": "audio/en/75-meditative-revisit.mp3"
   },
   {
    "id": "76",
@@ -1787,7 +2078,11 @@
     "A review after a week"
    ],
    "journalPrompt": "Write three takeaways and one practical step for each.",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 8.0,
+   "words": 168,
+   "headphones": false,
+   "file": "audio/en/76-astral-action-plan.mp3"
   },
   {
    "id": "77",
@@ -1806,7 +2101,11 @@
     "The five stages of growth"
    ],
    "journalPrompt": "What is your short-term goal, and what is your long-term goal?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 10.0,
+   "words": 147,
+   "headphones": false,
+   "file": "audio/en/77-your-development-plan.mp3"
   },
   {
    "id": "78",
@@ -1823,7 +2122,11 @@
     "Short breath and energy alignment to keep the system tuned"
    ],
    "journalPrompt": "How tuned do you feel today, from 1 to 5?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 7.0,
+   "words": 122,
+   "headphones": false,
+   "file": "audio/en/78-daily-micro-practice.mp3"
   },
   {
    "id": "79",
@@ -1842,7 +2145,11 @@
     "The self that wakes up along the way is the real destination"
    ],
    "journalPrompt": "Which early lesson means something new to you now?",
-   "status": "planned"
+   "status": "recording",
+   "estMinutes": 14.85,
+   "words": 197,
+   "headphones": false,
+   "file": "audio/en/79-spiral-path.mp3"
   }
  ],
  "lessons": [
@@ -2060,7 +2367,7 @@
  "totals": {
   "sessions": 79,
   "ready": 2,
-  "scripts": 2,
+  "scripts": 79,
   "recordedMinutes": 71.4,
   "audioMB": 10.2
  }

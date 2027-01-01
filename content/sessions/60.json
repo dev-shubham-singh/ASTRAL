@@ -1,0 +1,37 @@
+{
+  "id": "60",
+  "title": "Safe return protocol",
+  "part": "V",
+  "chapters": [
+    23
+  ],
+  "kind": "solo",
+  "targetMinutes": 5,
+  "bestTime": "any time",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "What signal will you use to return?",
+  "segments": [
+    {"say": "This is the safe return protocol.", "pause": 10},
+    {"say": "Learn it now... so it is ready whenever you need it.", "pause": 10},
+    {"say": "Close your eyes... and breathe slowly.", "pause": 10},
+    {"say": "Imagine you are away from your body... and you wish to return.", "pause": 10},
+    {"say": "Step one... stop moving.", "pause": 10},
+    {"say": "Be still.", "pause": 10},
+    {"say": "Step two... focus on your breathing.", "pause": 10},
+    {"say": "In...", "pause": 10},
+    {"say": "and out.", "pause": 10},
+    {"say": "Step three... see your body lying safely in bed.", "pause": 10},
+    {"say": "Calm... breathing... waiting for you.", "pause": 10},
+    {"say": "Step four... affirm... I return to my body now.", "pause": 10},
+    {"say": "I return to my body now.", "pause": 10},
+    {"say": "Step five... if you need it... imagine a cord of light.", "pause": 10},
+    {"say": "It gently draws you back.", "pause": 10},
+    {"say": "Into your body... perfectly aligned.", "pause": 10},
+    {"say": "Feel your body again.", "pause": 10},
+    {"say": "Move your fingers... and your toes.", "pause": 10},
+    {"say": "Open your eyes.", "pause": 10},
+    {"say": "You are home... safe and whole.", "pause": 10}
+  ]
+}

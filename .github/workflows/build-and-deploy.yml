@@ -1,6 +1,6 @@
 name: Build audio and deploy
 
-# On every push to main: build the audio for any script that is new or changed (in 4 parallel shards),
+# On every push to main: build the audio for any script that is new or changed (in 8 parallel shards),
 # commit the MP3s back to the repo, rebuild content/manifest.json, and publish the site to GitHub Pages.
 # Run it by hand from the Actions tab to force a rebuild or try another voice preset.
 
@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,8 +80,8 @@ jobs:
           path: ~/.cache/astralis
           key: kokoro-model-v1.0
       - run: pip install -r scripts/requirements.txt
-      - name: Build audio (shard ${{ matrix.shard }} of 4)
-        run: python3 scripts/build-audio --shard ${{ matrix.shard }}/4 $BUILD_ARGS
+      - name: Build audio (shard ${{ matrix.shard }} of 8)
+        run: python3 scripts/build-audio --shard ${{ matrix.shard }}/8 $BUILD_ARGS
       - name: Collect new files
         run: |
           mkdir -p staging

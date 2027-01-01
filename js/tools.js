@@ -17,6 +17,8 @@ export const PATTERNS = {
   nadi: { name: 'Nadi Shodhana', cycles: 8, session: '20', text: 'Right thumb closes the right nostril, ring finger the left. Balances the ida and pingala channels.',
     steps: [['in', 4, 'In · left', 'Thumb closes the right nostril', -1], ['hold', 2, 'Hold', 'Close both briefly', 0], ['out', 6, 'Out · right', 'Ring finger closes the left', 1],
             ['in', 4, 'In · right', 'Keep the left closed', 1], ['hold', 2, 'Hold', 'Close both briefly', 0], ['out', 6, 'Out · left', 'Thumb closes the right', -1]] },
+  fire: { name: 'Breath of Fire', cycles: 2, session: '22', caution: true, text: 'Sharp exhales through the nose; the inhale happens by itself. Twenty per round, then a slow recovery breath and a rest.',
+    steps: [...Array.from({ length: 20 }, () => ['pulse', 1, 'Exhale', 'Sharp, through the nose']), ['in', 4, 'Inhale deeply', 'Slow and full'], ['out', 6, 'Exhale slowly', 'Let it all go'], ['hold', 20, 'Rest', 'Breathe naturally. Stop if you feel dizzy.']] },
   visual: { name: 'Visualized Light', cycles: 10, session: '21', text: 'Breathe in radiant light. Breathe out darkness, tension and fear.',
     steps: [['in', 4, 'Inhale light', 'Bright, pure energy filling you'], ['hold', 2, 'Hold', 'Let it glow inside'], ['out', 6, 'Release', 'Darkness and tension dissolve']] },
 };
@@ -26,14 +28,22 @@ export function mountPacer(root, key, { onCycle } = {}) {
   let running = false, timer = null, step = 0, cycle = 1, remain = 0, tones = true;
   const blob = root.querySelector('.blob'), label = root.querySelector('[data-l]'), num = root.querySelector('[data-n]'), hint = root.querySelector('[data-h]');
   const cyc = root.querySelector('[data-c]'), bal = root.querySelector('.balance i');
+  const pulses = pat.steps.filter(s => s[0] === 'pulse').length;
+  const pulseNo = (i) => pat.steps.slice(0, i + 1).filter(s => s[0] === 'pulse').length;
   function show() {
     const [kind, sec, l, h, side] = pat.steps[step];
-    label.textContent = l; hint.textContent = h; num.textContent = remain;
+    label.textContent = l; hint.textContent = h; num.textContent = kind === 'pulse' ? `${pulseNo(step)}/${pulses}` : remain;
     cyc.textContent = `${pat.name} · cycle ${cycle} of ${pat.cycles}`;
     if (bal) bal.style.left = side === -1 ? '22%' : side === 1 ? '78%' : '50%';
   }
   function enter(i) {
     step = i; const [kind, sec] = pat.steps[step]; remain = sec;
+    if (kind === 'pulse') {
+      blob.style.transition = 'transform .15s ease-out'; blob.style.transform = 'scale(.66)';
+      setTimeout(() => { blob.style.transition = 'transform .5s ease-in'; blob.style.transform = 'scale(.86)'; }, 180);
+      if (tones) softTone(300, 0.12, 0.04);
+      show(); return;
+    }
     const scale = kind === 'in' ? 1.0 : kind === 'out' ? 0.62 : null;
     if (scale !== null) { blob.style.transition = `transform ${sec}s ease-in-out`; blob.style.transform = `scale(${scale})`; }
     if (tones) softTone(kind === 'in' ? 432 : kind === 'out' ? 324 : 384, 0.5, 0.06);

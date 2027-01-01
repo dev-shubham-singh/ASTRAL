@@ -61,7 +61,7 @@ function currentStage() {
   for (const s of M.sessions) if (played(s.id)) maxCh = Math.max(maxCh, ...s.chapters);
   return stageOf(maxCh);
 }
-const statusBadge = (s) => s.status === 'ready' ? '' : s.status === 'recording' ? '<span class="badge">Recording soon</span>' : '<span class="badge">Script coming</span>';
+const statusBadge = (s) => s.status === 'ready' ? '' : s.status === 'recording' ? '<span class="badge">Recording now</span>' : '<span class="badge">Not written yet</span>';
 
 function sessCard(s) {
   const done = played(s.id) > 0;
@@ -246,7 +246,7 @@ function home() {
     <div class="section"><div class="section-title"><h3>Tools</h3></div>
       <div class="grid2">
         ${tile('#/tool/sanctuary', 'sanctuary', 'Prepare sanctuary', 'Readiness checklist, chapters 4, 7, 8')}
-        ${tile('#/tool/breath', 'breath', 'Breathwork', '4-7-8, belly, nadi shodhana, light')}
+        ${tile('#/tool/breath', 'breath', 'Breathwork', '4-7-8, belly, nadi shodhana, light, breath of fire')}
         ${tile('#/tool/candle', 'candle', 'Candle gazing', 'Trataka focus training')}
         ${tile('#/tool/shield', 'shield', 'Shield builder', 'Protection from chapter 21')}
         ${tile('#/tool/intention', 'compass', 'Intention and WBTB', 'Goal, safety statement, return signal')}
@@ -259,7 +259,7 @@ function home() {
       <a class="card link" href="#/plan"><div class="eyebrow">This week</div><h2 style="margin-top:6px">${week} <span class="muted" style="font-size:16px">of ${st.plan.weeklyTarget}</span></h2><div class="bar" style="margin-top:10px"><i style="width:${Math.min(100, week / st.plan.weeklyTarget * 100)}%"></i></div></a>
       <a class="card link" href="#/plan"><div class="eyebrow">Micro-practice</div><h2 style="margin-top:6px">${microToday ? 'Done' : 'Today'}</h2><p class="muted small" style="margin-top:6px">${streak(st.plan.micro)} day streak</p></a>
     </div>
-    ${M.totals.ready < M.totals.sessions ? `<p class="faint small center section">${M.totals.ready} of ${M.totals.sessions} sessions recorded so far. The rest arrive part by part.</p>` : ''}`;
+    ${M.totals.ready < M.totals.sessions ? `<p class="faint small center section">${M.totals.ready} of ${M.totals.sessions} sessions recorded so far. ${M.totals.scripts > M.totals.ready ? 'The rest are being recorded now.' : 'The rest arrive part by part.'}</p>` : ''}`;
   $('#rcdone').onclick = () => { store.set(s => { s.realityChecks.push(new Date().toISOString()); }); toast('Noted. This habit can carry into sleep.'); home(); };
 }
 function tile(href, icon, title, text) {
@@ -335,7 +335,7 @@ async function sessionSheet(id) {
       ${ready ? `<a class="btn block" href="#/tool/sanctuary?s=${s.id}" style="margin-bottom:10px">${svg('sanctuary').replace('<svg', '<svg style="fill:none;stroke:currentColor;stroke-width:1.6"')} Prepare your sanctuary first</a>
         <button class="btn primary block" id="begin">${svg('play')} Begin · <span id="tot"></span> min</button>
         <button class="btn block ghost" id="dl" style="margin-top:10px">Save for offline</button>`
-      : `<div class="card"><b>${s.status === 'recording' ? 'Recording soon' : 'Script coming in a later part'}</b><p class="muted small" style="margin:6px 0 0">This session's audio isn't ready yet. Every chapter is being turned into sessions part by part. Meanwhile, the lesson card below covers the chapter.</p></div>`}
+      : `<div class="card"><b>${s.status === 'recording' ? 'Recording now' : 'Not written yet'}</b><p class="muted small" style="margin:6px 0 0">${s.status === 'recording' ? 'The script is written and the voice is being recorded. It usually appears within an hour or two. Close and reopen the app to check.' : 'This session\'s script hasn\'t been written yet.'} Meanwhile, the lesson card below covers the chapter.</p></div>`}
     </div>
     ${L.length ? `<div class="section"><div class="section-title"><h3>Lesson cards</h3></div>${L.map(l => `<a class="lesson-card" style="width:auto;display:block;margin-bottom:10px" href="#/lesson/${l.id}"><span class="c">Chapter ${l.chapter}</span><b>${esc(l.title)}</b><span>${esc(l.subtitle)}</span></a>`).join('')}</div>` : ''}
     ${s.journalPrompt ? `<p class="note section">Afterwards, the journal asks: <i>${esc(s.journalPrompt)}</i></p>` : ''}`);
@@ -429,7 +429,7 @@ function sound() {
         <tr><td>Theta</td><td>4 to 7 Hz</td><td class="muted">Hypnagogia, early sleep</td></tr>
         <tr><td>Delta</td><td>0.5 to 4 Hz</td><td class="muted">Deep sleep</td></tr></tbody></table>
       <p class="faint small" style="margin-top:10px">Keep volume comfortable. Never use while driving. Beats support practice but don't replace it.</p></div>
-    <div class="section grid2">${tile('#/tool/breath', 'breath', 'Breath pacer', 'Four patterns from chapter 9')}${tile('#/tool/candle', 'candle', 'Candle gazing', 'Trataka with soft chimes')}</div>`;
+    <div class="section grid2">${tile('#/tool/breath', 'breath', 'Breath pacer', 'Five patterns from chapter 9')}${tile('#/tool/candle', 'candle', 'Candle gazing', 'Trataka with soft chimes')}</div>`;
   const save = (fn) => store.set(s => { s.lab = s.lab || { carrier: 200, theta: 6, alpha: 10, timer: 30 }; fn(s.lab); });
   $$('[data-bed]').forEach(b => b.onclick = () => {
     const k = b.dataset.bed;
@@ -493,12 +493,14 @@ function breathSheet(key) {
     <p class="center gold small" data-c></p>
     ${key === 'nadi' ? `<div class="card section"><div class="eyebrow center">Left and right energy balance</div><div class="row between small muted" style="margin:10px 0 6px"><span>Ida · lunar, calm</span><span>Pingala · solar, active</span></div><div class="balance"><i></i></div></div>` : ''}
     <p class="muted center small section">${esc(pat.text)}</p>
-    <div class="row section" style="justify-content:center"><button class="btn primary" id="pgo">Start</button><button class="pill on" id="ptone">Soft tones on</button></div>
+    ${pat.caution ? `<div class="card warn small section"><b>For experienced practitioners only</b><p class="muted" style="margin:6px 0 10px">Skip breath of fire with high blood pressure, heart problems or pregnancy. Stop and breathe normally if you feel dizzy or light-headed.</p><label class="row"><input type="checkbox" id="fireok"> <span>I'm experienced, and none of these apply to me.</span></label></div>` : ''}
+    <div class="row section" style="justify-content:center"><button class="btn primary" id="pgo" ${pat.caution ? 'disabled' : ''}>Start</button><button class="pill on" id="ptone">Soft tones on</button></div>
     ${gs ? `<div class="section">${sessCard(gs)}</div>` : ''}
     <p class="faint small center section">Never strain. Breath holds are always gentle.</p>`);
   // pacer binds to elements inside #pacer and siblings; give it the sheet so it finds data-c and .balance
   const ctl = mountPacer(el, key);
   $('#pgo', el).onclick = () => { const on = ctl.toggle(); $('#pgo', el).textContent = on ? 'Pause' : 'Start'; };
+  $('#fireok', el) && ($('#fireok', el).onchange = (e) => { $('#pgo', el).disabled = !e.target.checked; });
   $('#ptone', el).onclick = (e) => { const on = !e.target.classList.contains('on'); ctl.tones = on; e.target.classList.toggle('on', on); e.target.textContent = on ? 'Soft tones on' : 'Soft tones off'; };
   $$('[data-p]', el).forEach(b => b.onclick = () => { location.replace(`#/tool/breath/${b.dataset.p}`); });
   cleanup = () => ctl.stop();
@@ -551,10 +553,10 @@ function sosSheet() {
 function moduleCard(id, sub) {
   const m = mod(id);
   return `<div class="sess ${m.status !== 'ready' ? 'planned' : ''}" data-module="${id}" role="button" tabindex="0"><div class="num">${id}</div>
-    <div class="grow"><div class="t">${esc(m.title)}</div><div class="m"><span>${sub}</span><span>${Math.round((m.seconds || m.minutes * 60) / 60)} min</span>${m.status !== 'ready' ? '<span class="badge">Recording soon</span>' : ''}</div></div><div class="go">${svg('play')}</div></div>`;
+    <div class="grow"><div class="t">${esc(m.title)}</div><div class="m"><span>${sub}</span><span>${Math.round((m.seconds || m.minutes * 60) / 60)} min</span>${m.status !== 'ready' ? '<span class="badge">Recording now</span>' : ''}</div></div><div class="go">${svg('play')}</div></div>`;
 }
 function bindModuleCards(el) {
-  $$('[data-module]', el).forEach(c => c.onclick = () => { const m = mod(c.dataset.module); if (m.status !== 'ready') return toast('Recording soon.'); audioContext(); play({ ...m, journalPrompt: 'How did the light feel around you?' }, { bed: 'none' }); });
+  $$('[data-module]', el).forEach(c => c.onclick = () => { const m = mod(c.dataset.module); if (m.status !== 'ready') return toast('Recording now. Check back soon.'); audioContext(); play({ ...m, journalPrompt: 'How did the light feel around you?' }, { bed: 'none' }); });
 }
 
 function shieldSheet() {

@@ -1,0 +1,39 @@
+{
+  "id": "44",
+  "title": "Theta drift",
+  "part": "III",
+  "chapters": [
+    15
+  ],
+  "kind": "core",
+  "targetMinutes": 25,
+  "bestTime": "night or early morning",
+  "headphones": true,
+  "soundBed": "theta-6hz",
+  "safetyNote": "",
+  "journalPrompt": "What happened in the long silences?",
+  "segments": [
+    {"say": "This is the theta drift.", "pause": 10},
+    {"say": "Please use headphones... at a low volume.", "pause": 10},
+    {"say": "A six hertz tone will guide your mind toward deep theta.", "pause": 10},
+    {"say": "If anything feels too strong... deepen your breath.", "pause": 9},
+    {"say": "Move your fingers.", "pause": 9},
+    {"say": "And open your eyes.", "pause": 10},
+    {"say": "I will speak very little.", "pause": 10},
+    {"say": "Let the silence carry you.", "pause": 10},
+    {"say": "Let your body be heavy... and your mind be soft.", "pause": 104},
+    {"say": "Notice the tone... and let it slow you down.", "pause": 114},
+    {"say": "You are drifting toward sleep... still aware.", "pause": 119},
+    {"say": "If images come... let them pass.", "pause": 119},
+    {"say": "Your body is far away now.", "pause": 119},
+    {"say": "Stay with the quiet hum.", "pause": 119},
+    {"say": "If you feel vibrations... welcome them.", "pause": 119},
+    {"say": "Let yourself float... a little lighter.", "pause": 119},
+    {"say": "You are safe... and softly aware.", "pause": 119},
+    {"say": "Notice if your body feels light... or distant.", "pause": 93},
+    {"say": "When you feel ready... imagine a rope above you.", "pause": 10},
+    {"say": "Or roll gently out... to one side.", "pause": 10},
+    {"say": "Softly... without force.", "pause": 93},
+    {"say": "Rest now... in the deep theta.", "pause": 62}
+  ]
+}
