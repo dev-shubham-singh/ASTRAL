@@ -134,11 +134,13 @@
    "minutes": 3,
    "chapters": "all",
    "file": "audio/en/M1-arrival.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 3.13,
    "words": 113,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 178.5,
+   "sizeMB": 0.46
   },
   {
    "id": "M2",
@@ -148,11 +150,13 @@
     4
    ],
    "file": "audio/en/M2-short-induction.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 5.8,
    "words": 188,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 338.5,
+   "sizeMB": 0.83
   },
   {
    "id": "M3",
@@ -163,11 +167,13 @@
     9
    ],
    "file": "audio/en/M3-deep-induction.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 12.8,
    "words": 408,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 761.3,
+   "sizeMB": 1.9
   },
   {
    "id": "M4",
@@ -177,11 +183,13 @@
     21
    ],
    "file": "audio/en/M4-protective-light.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 2.88,
    "words": 98,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 168.7,
+   "sizeMB": 0.42
   },
   {
    "id": "M5",
@@ -192,11 +200,13 @@
     25
    ],
    "file": "audio/en/M5-intention.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 2.73,
    "words": 93,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 162.5,
+   "sizeMB": 0.41
   },
   {
    "id": "M6",
@@ -208,11 +218,13 @@
     23
    ],
    "file": "audio/en/M6-gentle-return.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 3.02,
    "words": 95,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 175.2,
+   "sizeMB": 0.42
   },
   {
    "id": "M7",
@@ -223,11 +235,13 @@
     11
    ],
    "file": "audio/en/M7-drift-to-sleep.mp3",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 5.06,
    "words": 71,
    "soundBed": "none",
-   "headphones": false
+   "headphones": false,
+   "seconds": 298.9,
+   "sizeMB": 0.48
   }
  ],
  "sessions": [
@@ -913,11 +927,13 @@
     "If you come back, rest or repeat"
    ],
    "journalPrompt": "Where in your body did the vibration begin, and how did it change?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 18.79,
    "words": 591,
    "headphones": false,
-   "file": "audio/en/34-vibrational-state-induction-and-stabilizing.mp3"
+   "file": "audio/en/34-vibrational-state-induction-and-stabilizing.mp3",
+   "seconds": 1104.0,
+   "sizeMB": 2.67
   },
   {
    "id": "35",
@@ -1056,11 +1072,13 @@
     "Move away from the body"
    ],
    "journalPrompt": "Which direction did you roll, and where did it feel easiest?",
-   "status": "recording",
+   "status": "ready",
    "estMinutes": 18.41,
    "words": 564,
    "headphones": false,
-   "file": "audio/en/41-roll-out.mp3"
+   "file": "audio/en/41-roll-out.mp3",
+   "seconds": 1093.7,
+   "sizeMB": 2.63
   },
   {
    "id": "42",
@@ -2041,9 +2059,9 @@
  ],
  "totals": {
   "sessions": 79,
-  "ready": 0,
+  "ready": 2,
   "scripts": 2,
-  "recordedMinutes": 0.0,
-  "audioMB": 0.0
+  "recordedMinutes": 71.4,
+  "audioMB": 10.2
  }
 }
