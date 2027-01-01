@@ -1,0 +1,36 @@
+{
+  "id": "15",
+  "title": "Fear-dissolving bubble and roots",
+  "part": "II",
+  "chapters": [
+    6
+  ],
+  "kind": "solo",
+  "targetMinutes": 5,
+  "bestTime": "just before practice",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "If your fear were a guide, what might it be pointing to?",
+  "segments": [
+    {"say": "This is a short practice... before you begin.", "pause": 10},
+    {"say": "Close your eyes... and take a slow breath.", "pause": 10},
+    {"say": "Let your body settle.", "pause": 10},
+    {"say": "Imagine a bubble of soft light around you.", "pause": 10},
+    {"say": "Warm... clear... protective.", "pause": 10},
+    {"say": "If fear is here... see it as a mist.", "pause": 10},
+    {"say": "Watch it melt away... like mist in morning sunlight.", "pause": 10},
+    {"say": "Now feel roots growing from your body.", "pause": 10},
+    {"say": "Down through the floor... deep into the earth.", "pause": 10},
+    {"say": "Steady... grounded... held.", "pause": 10},
+    {"say": "If some fear remains... that is fine.", "pause": 10},
+    {"say": "Fear can be a guide.", "pause": 10},
+    {"say": "It may be pointing to something that wants care.", "pause": 10},
+    {"say": "Thank it... and let it rest.", "pause": 10},
+    {"say": "Silently say... I am safe.", "pause": 10},
+    {"say": "I am in control.", "pause": 10},
+    {"say": "I am free to explore.", "pause": 10},
+    {"say": "Take one more slow breath.", "pause": 10},
+    {"say": "And when you are ready... open your eyes.", "pause": 10}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "21",
+  "title": "Visualized breathing",
+  "part": "II",
+  "chapters": [
+    9
+  ],
+  "kind": "solo",
+  "targetMinutes": 7,
+  "bestTime": "before practice",
+  "headphones": false,
+  "soundBed": "alpha-10hz",
+  "safetyNote": "",
+  "journalPrompt": "What colour or quality did the light have?",
+  "segments": [
+    {"say": "Welcome.", "pause": 7},
+    {"say": "Sit or lie comfortably... and close your eyes.", "pause": 10},
+    {"say": "Let your breath become slow and easy.", "pause": 10},
+    {"say": "As you breathe in... imagine drawing in radiant light.", "pause": 9},
+    {"say": "Bright... pure... alive.", "pause": 10},
+    {"say": "As you breathe out... release darkness.", "pause": 9},
+    {"say": "Release tension... and fear.", "pause": 10},
+    {"say": "Breathe in light.", "pause": 9},
+    {"say": "Breathe out darkness.", "pause": 10},
+    {"say": "Breathe in light.", "pause": 9},
+    {"say": "Breathe out tension.", "pause": 10},
+    {"say": "Breathe in light.", "pause": 9},
+    {"say": "Breathe out fear.", "pause": 10},
+    {"say": "Now let the light flow through your energy centres.", "pause": 9},
+    {"say": "From the base of your spine... up to your crown.", "pause": 10},
+    {"say": "Let it move through your channels... like streams of light.", "pause": 10},
+    {"say": "Through your arms... your legs... your whole body.", "pause": 10},
+    {"say": "Now continue on your own... for ten silent breaths.", "pause": 120},
+    {"say": "Light in... darkness out.", "pause": 10},
+    {"say": "Let your breath return to normal.", "pause": 10},
+    {"say": "Notice how bright and clear you feel.", "pause": 10},
+    {"say": "When you are ready... open your eyes.", "pause": 10}
+  ]
+}

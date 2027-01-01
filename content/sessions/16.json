@@ -1,0 +1,43 @@
+{
+  "id": "16",
+  "title": "Preparing your sanctuary",
+  "part": "II",
+  "chapters": [
+    7
+  ],
+  "kind": "solo",
+  "targetMinutes": 6,
+  "bestTime": "before practice",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "What did you change in your space tonight?",
+  "segments": [
+    {"say": "Welcome.", "pause": 10},
+    {"say": "Let's prepare your space together.", "pause": 10},
+    {"say": "Keep your eyes open for now.", "pause": 10},
+    {"say": "First... dim the lights.", "pause": 10},
+    {"say": "Soft light... or near darkness.", "pause": 10},
+    {"say": "Silence your phone... and any other devices.", "pause": 10},
+    {"say": "Check the temperature.", "pause": 6},
+    {"say": "Not too warm... not too cool.", "pause": 10},
+    {"say": "Loosen any tight clothing.", "pause": 10},
+    {"say": "You may like a meaningful object nearby.", "pause": 10},
+    {"say": "A crystal... a symbol... anything that feels special.", "pause": 10},
+    {"say": "Now lie down... or sit comfortably.", "pause": 10},
+    {"say": "Close your eyes.", "pause": 10},
+    {"say": "Take a slow breath in...", "pause": 10},
+    {"say": "and let it go.", "pause": 10},
+    {"say": "Imagine a soft white light filling the room.", "pause": 10},
+    {"say": "It reaches every corner.", "pause": 10},
+    {"say": "It clears away anything heavy... or unwanted.", "pause": 10},
+    {"say": "Your space feels fresh... calm... and safe.", "pause": 10},
+    {"say": "Now set your intention for this practice.", "pause": 10},
+    {"say": "Simply and clearly.", "pause": 10},
+    {"say": "Say it silently... once.", "pause": 10},
+    {"say": "This space is your sanctuary.", "pause": 10},
+    {"say": "Each time you return... it will feel more familiar.", "pause": 10},
+    {"say": "Your space is ready.", "pause": 10},
+    {"say": "You are ready.", "pause": 10}
+  ]
+}

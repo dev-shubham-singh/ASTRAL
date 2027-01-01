@@ -1,0 +1,40 @@
+{
+  "id": "24",
+  "title": "Counting breath",
+  "part": "II",
+  "chapters": [
+    10
+  ],
+  "kind": "solo",
+  "targetMinutes": 10,
+  "bestTime": "any time",
+  "headphones": false,
+  "soundBed": "none",
+  "safetyNote": "",
+  "journalPrompt": "How often did you drift, and how did it feel to come back?",
+  "segments": [
+    {"say": "Welcome.", "pause": 8},
+    {"say": "Sit comfortably... with your spine upright.", "pause": 10},
+    {"say": "Close your eyes.", "pause": 10},
+    {"say": "Let your breath settle into its own rhythm.", "pause": 10},
+    {"say": "This practice trains your focus.", "pause": 8},
+    {"say": "You will count each breath... from one to ten.", "pause": 8},
+    {"say": "Then begin again at one.", "pause": 10},
+    {"say": "Breathe in... and out... one.", "pause": 10},
+    {"say": "In... and out... two.", "pause": 10},
+    {"say": "In... and out... three.", "pause": 10},
+    {"say": "Continue on your own.", "pause": 65},
+    {"say": "If you lose count... that is fine.", "pause": 10},
+    {"say": "Simply notice you drifted.", "pause": 8},
+    {"say": "Silently label it... thinking.", "pause": 10},
+    {"say": "Then return to one... without frustration.", "pause": 10},
+    {"say": "Keep counting... gently.", "pause": 86},
+    {"say": "Each return is the practice.", "pause": 65},
+    {"say": "One to ten... and back to one.", "pause": 86},
+    {"say": "Let the counting become softer.", "pause": 43},
+    {"say": "Now let the counting go.", "pause": 10},
+    {"say": "Simply breathe.", "pause": 10},
+    {"say": "Notice how your mind feels.", "pause": 10},
+    {"say": "When you are ready... open your eyes.", "pause": 10}
+  ]
+}
